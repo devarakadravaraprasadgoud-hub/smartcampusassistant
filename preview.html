@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus AI Chatbot - Preview</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 3em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin: 10px 0;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .feature-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .feature-card h3 {
+            color: #ffd700;
+            margin-top: 0;
+        }
+        .chat-preview {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .message {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .user-message {
+            background: #007bff;
+            text-align: right;
+        }
+        .bot-message {
+            background: #28a745;
+            text-align: left;
+        }
+        .access-info {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .access-info h2 {
+            color: #ffd700;
+            margin-top: 0;
+        }
+        .url-box {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2em;
+            margin: 10px 0;
+            border: 2px solid #ffd700;
+        }
+        .demo-queries {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        .demo-queries h3 {
+            color: #ffd700;
+            margin-top: 0;
+        }
+        .query-list {
+            list-style: none;
+            padding: 0;
+        }
+        .query-list li {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 Campus AI Chatbot</h1>
+            <p>Your Intelligent Campus Assistant</p>
+            <p>Built with React, Node.js, and OpenAI Integration</p>
+        </div>
+
+        <div class="access-info">
+            <h2>🌐 Access Your Application</h2>
+            <p>Your Campus AI Chatbot is now running! Open your web browser and go to:</p>
+            <div class="url-box">http://localhost:3000</div>
+            <p>If that doesn't work, try: <strong>http://127.0.0.1:3000</strong></p>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>💬 Smart Chat Interface</h3>
+                <p>Natural language processing with context-aware responses. Ask questions in plain English and get intelligent answers about campus life.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🏫 Campus Information</h3>
+                <p>Access academic schedules, building locations, dining menus, library services, and administrative procedures all in one place.</p>
+            </div>
+            <div class="feature-card">
+                <h3>📱 Mobile Responsive</h3>
+                <p>Works perfectly on desktop, tablet, and mobile devices. Access your campus assistant anywhere, anytime.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔐 Secure Authentication</h3>
+                <p>User registration and login system with JWT authentication. Role-based access for students, staff, and administrators.</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚡ Real-time Updates</h3>
+                <p>WebSocket-based real-time chat with typing indicators and instant responses. Never miss an update.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎯 Quick Actions</h3>
+                <p>Predefined buttons for common queries. Get instant access to frequently requested campus information.</p>
+            </div>
+        </div>
+
+        <div class="chat-preview">
+            <h3>💬 Sample Chat Conversation</h3>
+            <div class="message user-message">
+                <strong>You:</strong> What are the library hours?
+            </div>
+            <div class="message bot-message">
+                <strong>Campus AI:</strong> The Main Library is open Monday-Friday 8 AM - 10 PM, Saturday 9 AM - 6 PM, and Sunday 12 PM - 8 PM. The Science Library has different hours: Monday-Friday 7 AM - 9 PM, Saturday-Sunday 9 AM - 5 PM. Would you like directions or information about specific services?
+            </div>
+            <div class="message user-message">
+                <strong>You:</strong> Where can I find parking?
+            </div>
+            <div class="message bot-message">
+                <strong>Campus AI:</strong> Parking is available in multiple lots across campus. Lot A is closest to the main buildings and requires a permit. Hourly parking is available in Lot B for $2/hour. Student permits cost $150/semester. Would you like a campus map or more details about parking permits?
+            </div>
+            <div class="message user-message">
+                <strong>You:</strong> What's on the dining hall menu today?
+            </div>
+            <div class="message bot-message">
+                <strong>Campus AI:</strong> Our main dining hall serves breakfast 7-10 AM, lunch 11 AM-2 PM, and dinner 5-8 PM. Today's specials include grilled chicken breast, vegetarian pasta, and fresh salads. We also have gluten-free and vegan options available. Would you like to see the full menu or nutritional information?
+            </div>
+        </div>
+
+        <div class="demo-queries">
+            <h3>🎯 Try These Demo Queries</h3>
+            <ul class="query-list">
+                <li>"What are the library hours?"</li>
+                <li>"Where can I find parking?"</li>
+                <li>"What's on the dining hall menu today?"</li>
+                <li>"How do I register for classes?"</li>
+                <li>"When is the next exam?"</li>
+                <li>"Where is the computer lab?"</li>
+                <li>"How do I request a transcript?"</li>
+                <li>"What dining options are available?"</li>
+                <li>"Where can I study?"</li>
+                <li>"How do I contact my advisor?"</li>
+            </ul>
+        </div>
+
+        <div class="access-info">
+            <h2>🚀 Getting Started</h2>
+            <p><strong>Step 1:</strong> Open your web browser</p>
+            <p><strong>Step 2:</strong> Go to <span class="url-box" style="display: inline; padding: 5px 10px;">http://localhost:3000</span></p>
+            <p><strong>Step 3:</strong> Register a new account or login</p>
+            <p><strong>Step 4:</strong> Start chatting with your campus assistant!</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; opacity: 0.8;">
+            <p>🎉 Your Campus AI Chatbot is ready to help students and staff with campus information!</p>
+        </div>
+    </div>
+</body>
+</html>
